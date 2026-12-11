@@ -27,9 +27,23 @@ temaBotao.addEventListener('click', () => {
 
 // Navbar e dropdowns usam os atributos data-bs-* do Bootstrap.
 const menu = document.getElementById('menu');
+const menuBotao = document.querySelector('[aria-controls="menu"]');
+
 menu.addEventListener('click', (evento) => {
-  if (evento.target.closest('a') && menu.classList.contains('show')) {
-    bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
+  const link = evento.target.closest('a');
+  if (!link || menuBotao.getAttribute('aria-expanded') !== 'true') return;
+
+  // Reposiciona a seção após o cabeçalho voltar à altura normal.
+  if (link.pathname === location.pathname && link.hash) {
+    const destino = document.getElementById(link.hash.slice(1));
+    menu.addEventListener('hidden.bs.collapse', () => destino?.scrollIntoView(), { once: true });
+  }
+
+  const fecharMenu = () => bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
+  if (menu.classList.contains('collapsing')) {
+    menu.addEventListener('shown.bs.collapse', fecharMenu, { once: true });
+  } else {
+    fecharMenu();
   }
 });
 

@@ -57,7 +57,7 @@ LEIA-ME.txt          Documento original da N1
 | 7 | Tooltips inicializados por JavaScript | `componentes.html`, `manutencao.html`, `montagem.html`, `diagnostico.html` e `js/script.js` | Implementado |
 | 8 | Progress Bar Labels com percentuais demonstrativos | `diagnostico.html` e `css/estilo.css` | Implementado |
 | 9 | Dropdown e adaptação de Explorar | Navbar dos seis HTML, menu de sintomas em `diagnostico.html` e bundle local | Implementado |
-| 10 | Publicação no GitHub Pages com verificação | `index.html` na raiz, `.nojekyll` e caminhos relativos | Aguardando verificação pública |
+| 10 | Publicação no GitHub Pages com verificação | `index.html` na raiz, `.nojekyll` e caminhos relativos | Aguardando acesso de escrita e verificação pública |
 
 ## Como explicar o Bootstrap na apresentação
 
@@ -77,6 +77,16 @@ O vídeo original do YouTube depende da rede e do provedor. O player abriu, mas 
 ## GitHub Pages
 
 A fonte de publicação é a raiz da branch `main`. Para habilitar manualmente no repositório autorizado, abra **Settings → Pages**, selecione **Deploy from a branch**, escolha **main** e **/(root)** e clique em **Save**. Aguarde o deploy e use **Visit site** para conferir o endereço fornecido pelo GitHub. Abra as seis páginas e confirme que os arquivos locais carregam no caminho do projeto.
+
+Se você recebeu o arquivo `TechZone_N2.bundle`, pode usá-lo para importar a branch com os commits da N1 e da N2. No clone do repositório, substitua `CAMINHO_DO_BUNDLE` pelo local em que baixou o arquivo. Em seguida, importe e publique o histórico com os comandos abaixo.
+
+```sh
+git fetch "CAMINHO_DO_BUNDLE" refs/heads/feature/techzone-n2:refs/heads/feature/techzone-n2
+git push origin feature/techzone-n2
+git switch main
+git merge --ff-only feature/techzone-n2
+git push origin main
+```
 
 ## Créditos e licenças
 
