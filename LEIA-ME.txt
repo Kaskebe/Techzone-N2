@@ -1,0 +1,14 @@
+TECHZONE - N1 SITE WEB
+
+Abra index.html no navegador. Para editar, use VS Code ou Dev-C++ apenas como editor de texto (recomenda-se VS Code).
+
+Páginas: index.html, componentes.html, contato.html.
+CSS externo: css/estilo.css
+JavaScript externo: js/script.js
+
+O formulário é demonstrativo e não envia dados a um servidor.
+O vídeo do YouTube e o iframe externo dependem da internet e podem ser bloqueados pelo provedor.
+
+Requisitos: navegação entre páginas e âncoras; link externo; tabela/lista; CSS externo; UTF-8; ícone no título da marca; parágrafos formatados; H1-H3 (hierarquia semântica; H4-H6 não usados); comentários HTML: veja abaixo; botão em link; link destacado; tema livre; layout e responsividade; float; classes/IDs; HTML semântico; fonte externa; formulário; JS interativo; menu sanduíche; SVG; vídeo; line-height 1.5; CSS Grid; navbar e dropdown; iframe; máscaras e validação de CPF/telefone.
+
+ANTES DE ENTREGAR: testar menu, tema, links, formulário e layout no celular. Conferir se o professor exige literalmente H1 até H6 e ícones individuais em cada aba.
