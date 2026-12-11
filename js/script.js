@@ -1,12 +1,164 @@
-// Funcionalidade 1: menu responsivo
-const menuBotao=document.getElementById('menuBotao');const menu=document.getElementById('menu');menuBotao?.addEventListener('click',()=>{const aberto=menu.classList.toggle('aberto');menuBotao.setAttribute('aria-expanded',String(aberto));});
-// Funcionalidade 2: alternância de tema
-const temaBotao=document.getElementById('temaBotao');if(localStorage.getItem('techzone-tema')==='claro')document.body.classList.add('claro');temaBotao?.addEventListener('click',()=>{document.body.classList.toggle('claro');localStorage.setItem('techzone-tema',document.body.classList.contains('claro')?'claro':'escuro');});
-// Funcionalidade 3: dica dinâmica
-const dicaBotao=document.getElementById('dicaBotao');dicaBotao?.addEventListener('click',()=>{document.getElementById('dicaExtra').textContent='Dica extra: nunca abra uma fonte de alimentação sem treinamento adequado.';});
-// Funcionalidade 4: seleção interativa
-const seletor=document.getElementById('seletorComponente');seletor?.addEventListener('change',()=>{const dicas={CPU:'Estude núcleos, threads e arquitetura.',RAM:'Estude capacidade, frequência e latência.',GPU:'Estude VRAM, resolução e renderização.'};document.getElementById('resultadoComponente').textContent=dicas[seletor.value]||'';});
-// Funcionalidade 5: máscara e validação de CPF/telefone
-const cpf=document.getElementById('cpf');const telefone=document.getElementById('telefone');cpf?.addEventListener('input',()=>{let v=cpf.value.replace(/\D/g,'').slice(0,11);cpf.value=v.replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d)/,'.$1-$2');});telefone?.addEventListener('input',()=>{let v=telefone.value.replace(/\D/g,'').slice(0,11);if(v.length>2)v='('+v.slice(0,2)+') '+v.slice(2);if(v.length>10)v=v.slice(0,-4)+'-'+v.slice(-4);telefone.value=v;});
-function cpfValido(valor){const s=valor.replace(/\D/g,'');if(s.length!==11||/^(\d)\1{10}$/.test(s))return false;for(let t=9;t<11;t++){let soma=0;for(let i=0;i<t;i++)soma+=Number(s[i])*(t+1-i);let dig=(soma*10)%11;if(dig===10)dig=0;if(dig!==Number(s[t]))return false;}return true;}
-const formulario=document.getElementById('contatoForm');formulario?.addEventListener('submit',e=>{e.preventDefault();const status=document.getElementById('statusForm');const nome=document.getElementById('nome').value.trim();const email=document.getElementById('email').value.trim();const fone=telefone.value.replace(/\D/g,'');const assunto=document.getElementById('assunto').value;const msg=document.getElementById('mensagem').value.trim();if(nome.length<3){status.textContent='Digite um nome com pelo menos 3 caracteres.';return;}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent='Digite um e-mail válido.';return;}if(!cpfValido(cpf.value)){status.textContent='CPF inválido. Confira os números e os dígitos verificadores.';return;}if(fone.length!==10&&fone.length!==11){status.textContent='Digite um telefone com DDD (10 ou 11 números).';return;}if(!assunto||msg.length<10){status.textContent='Selecione um assunto e escreva pelo menos 10 caracteres.';return;}status.textContent='Formulário validado com sucesso! Demonstração: os dados não foram enviados.';});
+// Alternância de tema com a mesma preferência salva na versão N1.
+const temaBotao = document.getElementById('temaBotao');
+const chaveTema = 'techzone-tema';
+
+function aplicarTema(tema) {
+  const claro = tema === 'claro';
+  document.documentElement.dataset.bsTheme = claro ? 'light' : 'dark';
+  temaBotao.setAttribute('aria-pressed', String(claro));
+}
+
+try {
+  aplicarTema(localStorage.getItem(chaveTema));
+} catch {
+  aplicarTema('escuro');
+}
+
+temaBotao.addEventListener('click', () => {
+  const novoTema = document.documentElement.dataset.bsTheme === 'light' ? 'escuro' : 'claro';
+  aplicarTema(novoTema);
+
+  try {
+    localStorage.setItem(chaveTema, novoTema);
+  } catch {
+    // A troca continua funcionando na página quando o armazenamento está bloqueado.
+  }
+});
+
+// Navbar e dropdowns usam os atributos data-bs-* do Bootstrap.
+const menu = document.getElementById('menu');
+menu.addEventListener('click', (evento) => {
+  if (evento.target.closest('a') && menu.classList.contains('show')) {
+    bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
+  }
+});
+
+// Os tooltips também aparecem ao focar um termo com o teclado.
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((termo) => {
+  const tooltip = new bootstrap.Tooltip(termo);
+  termo.addEventListener('keydown', (evento) => {
+    if (evento.key === 'Escape') tooltip.hide();
+  });
+});
+
+// Dica dinâmica da página inicial.
+const dicaBotao = document.getElementById('dicaBotao');
+dicaBotao?.addEventListener('click', () => {
+  document.getElementById('dicaExtra').textContent =
+    'Dica extra: nunca abra uma fonte de alimentação sem treinamento adequado.';
+});
+
+// Recomendação do seletor original de componentes.
+const seletor = document.getElementById('seletorComponente');
+seletor?.addEventListener('change', () => {
+  const dicas = {
+    CPU: 'Estude núcleos, threads e arquitetura.',
+    RAM: 'Estude capacidade, frequência e latência.',
+    GPU: 'Estude VRAM, resolução e renderização.'
+  };
+  document.getElementById('resultadoComponente').textContent = dicas[seletor.value] || '';
+});
+
+function somenteDigitos(valor) {
+  return valor.replace(/\D/g, '');
+}
+
+// Confere os dois dígitos verificadores e rejeita sequências repetidas.
+function cpfValido(valor) {
+  const digitos = somenteDigitos(valor);
+  if (digitos.length !== 11 || /^(\d)\1{10}$/.test(digitos)) return false;
+
+  for (let posicao = 9; posicao < 11; posicao++) {
+    let soma = 0;
+    for (let i = 0; i < posicao; i++) {
+      soma += Number(digitos[i]) * (posicao + 1 - i);
+    }
+
+    const resto = (soma * 10) % 11;
+    const verificador = resto === 10 ? 0 : resto;
+    if (verificador !== Number(digitos[posicao])) return false;
+  }
+
+  return true;
+}
+
+const formulario = document.getElementById('contatoForm');
+
+if (formulario) {
+  const { nome, email, cpf, telefone, assunto, mensagem } = formulario.elements;
+  const status = document.getElementById('statusForm');
+
+  cpf.addEventListener('input', () => {
+    cpf.value = somenteDigitos(cpf.value).slice(0, 11)
+      .replace(/^(\d{3})(\d)/, '$1.$2')
+      .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
+      .replace(/\.(\d{3})(\d)/, '.$1-$2');
+  });
+
+  telefone.addEventListener('input', () => {
+    let valor = somenteDigitos(telefone.value).slice(0, 11);
+    if (valor.length > 2) valor = '(' + valor.slice(0, 2) + ') ' + valor.slice(2);
+    if (valor.length > 10) valor = valor.slice(0, -4) + '-' + valor.slice(-4);
+    telefone.value = valor;
+  });
+
+  function limparErro() {
+    const campo = formulario.querySelector('.is-invalid');
+    if (campo) {
+      campo.classList.remove('is-invalid');
+      campo.removeAttribute('aria-invalid');
+      campo.removeAttribute('aria-describedby');
+    }
+    status.classList.remove('mensagem-erro');
+    status.textContent = '';
+  }
+
+  function mostrarErro(campo, texto) {
+    campo.classList.add('is-invalid');
+    campo.setAttribute('aria-invalid', 'true');
+    campo.setAttribute('aria-describedby', 'statusForm');
+    status.classList.add('mensagem-erro');
+    status.textContent = texto;
+    campo.focus();
+  }
+
+  formulario.addEventListener('input', (evento) => {
+    if (evento.target.classList.contains('is-invalid')) limparErro();
+  });
+
+  // Validação demonstrativa da N1. O envio é sempre interceptado.
+  formulario.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    limparErro();
+
+    if (nome.value.trim().length < 3) {
+      mostrarErro(nome, 'Digite um nome com pelo menos 3 caracteres.');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+      mostrarErro(email, 'Digite um e-mail válido.');
+      return;
+    }
+
+    if (!cpfValido(cpf.value)) {
+      mostrarErro(cpf, 'CPF inválido. Confira os números e os dígitos verificadores.');
+      return;
+    }
+
+    const tamanhoTelefone = somenteDigitos(telefone.value).length;
+    if (tamanhoTelefone !== 10 && tamanhoTelefone !== 11) {
+      mostrarErro(telefone, 'Digite um telefone com DDD (10 ou 11 números).');
+      return;
+    }
+
+    if (!assunto.value || mensagem.value.trim().length < 10) {
+      mostrarErro(assunto.value ? mensagem : assunto, 'Selecione um assunto e escreva pelo menos 10 caracteres.');
+      return;
+    }
+
+    status.textContent = 'Formulário validado com sucesso! Demonstração: os dados não foram enviados.';
+  });
+
+  document.getElementById('validarBotao').disabled = false;
+}

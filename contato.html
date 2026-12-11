@@ -1,2 +1,122 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- Página acadêmica TechZone: estrutura semântica HTML5 -->
-<meta name="description" content="TechZone: portal educativo de tecnologia e hardware"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='48'%3E%26%23x26A1%3B%3C/text%3E%3C/svg%3E"><title>Contato | TechZone</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/estilo.css"></head><body id="topo"><header class="topo"><div class="container barra"><a class="marca" href="index.html">⚡ TechZone</a><button class="hamburguer" id="menuBotao" aria-label="Abrir menu" aria-expanded="false">☰</button><nav id="menu" class="menu" aria-label="Navegação principal"><a href="index.html">Início</a><a href="componentes.html">Componentes</a><div class="dropdown"><button class="dropbtn" type="button">Explorar ▾</button><div class="dropconteudo"><a href="index.html#dicas">Dicas</a><a href="componentes.html#tabela">Comparativo</a><a href="contato.html#formulario">Formulário</a></div></div><a href="contato.html">Contato</a></nav><button id="temaBotao" class="botao pequeno" type="button">Alternar tema</button></div></header><main class="container"><section class="cabecalho-pagina"><span class="etiqueta">Fale com a gente</span><h1>Contato</h1><p>Preencha o formulário demonstrativo abaixo. Nenhuma informação será enviada a um servidor.</p></section><section id="formulario" class="painel"><h2>Envie sua mensagem</h2><form id="contatoForm" action="#formulario" method="get" novalidate><div class="grade-form"><div class="campo"><label for="nome">Nome completo</label><input id="nome" name="nome" type="text" autocomplete="name" required></div><div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div><div class="campo"><label for="cpf">CPF</label><input id="cpf" name="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required></div><div class="campo"><label for="telefone">Telefone</label><input id="telefone" name="telefone" type="tel" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000" required></div></div><div class="campo"><label for="assunto">Assunto</label><select id="assunto" name="assunto" required><option value="">Escolha um assunto</option><option value="duvida">Dúvida</option><option value="sugestao">Sugestão</option><option value="outro">Outro</option></select></div><div class="campo"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="5" required></textarea></div><button class="botao" type="submit">Validar formulário</button><p id="statusForm" class="mensagem" role="status"></p></form></section><section><h2>Conteúdo incorporado</h2><p>Exemplo de iframe com uma página externa educativa:</p><div class="iframe-box"><iframe src="https://example.com" title="Página externa de exemplo" loading="lazy"></iframe></div><p class="observacao">Alguns sites bloqueiam exibição dentro de iframe.</p></section></main><footer class="rodape"><div class="container"><p>TechZone — Projeto acadêmico de desenvolvimento web.</p><a href="#topo">Voltar ao topo ↑</a></div></footer><script src="js/script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pratique a validação de nome, e-mail, CPF, telefone, assunto e mensagem no formulário TechZone.">
+  <title>Contato | TechZone</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='48'%3E%26%23x26A1%3B%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body id="topo">
+  <a class="visually-hidden-focusable pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo sticky-top">
+    <!-- O Bootstrap controla a abertura do menu móvel e do dropdown Explorar. -->
+    <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
+      <div class="container">
+        <a class="navbar-brand marca" href="index.html"><span aria-hidden="true">⚡</span> TechZone</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false" aria-label="Abrir ou fechar menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="componentes.html">Componentes</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Explorar</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="index.html#dicas">Dicas</a></li>
+                <li><a class="dropdown-item" href="componentes.html#tabela">Comparativo</a></li>
+                <li><a class="dropdown-item" href="contato.html#formulario">Formulário</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="contato.html">Contato</a></li>
+          </ul>
+          <div class="btn-group atalhos-nav ms-lg-3" role="group" aria-label="Guias do TechZone">
+            <a class="btn btn-sm btn-contorno" href="manutencao.html">Manutenção</a>
+            <a class="btn btn-sm btn-contorno" href="montagem.html">Montagem</a>
+            <a class="btn btn-sm btn-contorno" href="diagnostico.html">Diagnóstico</a>
+          </div>
+          <button id="temaBotao" class="btn btn-sm btn-tema ms-lg-auto" type="button" aria-pressed="false">Tema claro</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="container" tabindex="-1">
+    <section class="cabecalho-pagina">
+      <span class="etiqueta">Fale com a gente</span>
+      <h1>Contato</h1>
+      <p class="lead">Preencha o formulário demonstrativo abaixo. Nenhuma informação será enviada a um servidor.</p>
+    </section>
+
+    <div class="row g-4 bloco">
+      <div class="col-12 col-lg-7">
+        <section id="formulario" class="painel mb-0">
+          <h2>Envie sua mensagem</h2>
+          <!-- O JavaScript habilita o botão e valida todos os campos localmente. -->
+          <form id="contatoForm" action="#formulario" method="get" novalidate>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="nome">Nome completo</label>
+                <input class="form-control" id="nome" name="nome" type="text" autocomplete="name" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="email">E-mail</label>
+                <input class="form-control" id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="cpf">CPF</label>
+                <input class="form-control" id="cpf" name="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="telefone">Telefone</label>
+                <input class="form-control" id="telefone" name="telefone" type="tel" inputmode="numeric" maxlength="15" placeholder="(00) 00000-0000" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="assunto">Assunto</label>
+                <select class="form-select" id="assunto" name="assunto" required>
+                  <option value="">Escolha um assunto</option>
+                  <option value="duvida">Dúvida</option>
+                  <option value="sugestao">Sugestão</option>
+                  <option value="outro">Outro</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="mensagem">Mensagem</label>
+                <textarea class="form-control" id="mensagem" name="mensagem" rows="5" required></textarea>
+              </div>
+              <div class="col-12">
+                <button id="validarBotao" class="btn btn-destaque" type="submit" disabled>Validar formulário</button>
+                <noscript><p class="mt-2">Ative o JavaScript para usar o formulário demonstrativo.</p></noscript>
+                <p id="statusForm" class="mensagem mt-2 mb-0" role="status"></p>
+              </div>
+            </div>
+          </form>
+        </section>
+      </div>
+      <div class="col-12 col-lg-5">
+        <section class="painel mb-0">
+          <h2>Conteúdo incorporado</h2>
+          <p>Exemplo de iframe com uma página externa educativa:</p>
+          <div class="ratio ratio-4x3 iframe-box">
+            <iframe src="https://example.com" title="Página externa de exemplo" loading="lazy"></iframe>
+          </div>
+          <p class="observacao mt-2 mb-0">Alguns sites bloqueiam exibição dentro de iframe. <a href="https://example.com" target="_blank" rel="noopener noreferrer">Abrir página de exemplo</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <p class="mb-0">TechZone — Projeto acadêmico de desenvolvimento web.</p>
+      <a href="#topo">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

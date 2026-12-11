@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Confira a compatibilidade das peças e veja três perfis de montagem de um computador.">
+  <title>Montagem | TechZone</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='48'%3E%26%23x26A1%3B%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body id="topo">
+  <a class="visually-hidden-focusable pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo sticky-top">
+    <!-- O Bootstrap controla a abertura do menu móvel e do dropdown Explorar. -->
+    <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
+      <div class="container">
+        <a class="navbar-brand marca" href="index.html"><span aria-hidden="true">⚡</span> TechZone</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false" aria-label="Abrir ou fechar menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="componentes.html">Componentes</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Explorar</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="index.html#dicas">Dicas</a></li>
+                <li><a class="dropdown-item" href="componentes.html#tabela">Comparativo</a></li>
+                <li><a class="dropdown-item" href="contato.html#formulario">Formulário</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+          </ul>
+          <div class="btn-group atalhos-nav ms-lg-3" role="group" aria-label="Guias do TechZone">
+            <a class="btn btn-sm btn-contorno" href="manutencao.html">Manutenção</a>
+            <a class="btn btn-sm btn-contorno active" aria-current="page" href="montagem.html">Montagem</a>
+            <a class="btn btn-sm btn-contorno" href="diagnostico.html">Diagnóstico</a>
+          </div>
+          <button id="temaBotao" class="btn btn-sm btn-tema ms-lg-auto" type="button" aria-pressed="false">Tema claro</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="container" tabindex="-1">
+    <section class="cabecalho-pagina">
+      <h1>Montagem de computadores</h1>
+      <p class="lead">Comece pelo tipo de uso, defina o orçamento e confirme se as peças escolhidas funcionam juntas.</p>
+      <div class="btn-group" role="group" aria-label="Ir para configuração">
+        <a class="btn btn-contorno" href="#basica">Básica</a>
+        <a class="btn btn-contorno" href="#intermediaria">Intermediária</a>
+        <a class="btn btn-contorno" href="#gamer">Gamer</a>
+      </div>
+    </section>
+
+    <section class="painel">
+      <h2>Compatibilidade das peças</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <h3>Processador e placa-mãe</h3>
+          <p class="mb-0">Confira o soquete, a lista de processadores aceitos e a versão de BIOS exigida pelo fabricante da placa-mãe.</p>
+        </div>
+        <div class="col-12 col-md-6">
+          <h3>Memória e armazenamento</h3>
+          <p class="mb-0">Verifique o tipo de memória, como DDR4 ou DDR5, e a capacidade suportada. Confira a interface do <button class="termo" type="button" data-bs-toggle="tooltip" data-bs-title="Unidade de estado sólido. Armazena dados em memória flash.">SSD</button>, como SATA ou NVMe, e as opções de conexão da placa-mãe.</p>
+        </div>
+        <div class="col-12 col-md-6">
+          <h3>Gabinete e refrigeração</h3>
+          <p class="mb-0">Compare o formato da placa-mãe, a altura do cooler e o comprimento da placa de vídeo com as medidas aceitas pelo gabinete.</p>
+        </div>
+        <div class="col-12 col-md-6">
+          <h3>Fonte de alimentação</h3>
+          <p class="mb-0">Confira a potência e os conectores exigidos pelos componentes. Considere o consumo do conjunto e a recomendação do fabricante da placa de vídeo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="tituloConfiguracoes">
+      <h2 id="tituloConfiguracoes">Configurações de referência</h2>
+      <p>Use os exemplos para comparar prioridades. Verifique os requisitos dos programas e jogos que pretende usar.</p>
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-4">
+          <article id="basica" class="card h-100">
+            <img class="card-img-top" src="imagens/cpu.webp" width="720" height="432" loading="lazy" alt="Processador encaixado na placa-mãe">
+            <div class="card-body">
+              <h3 class="card-title">Básica</h3>
+              <p class="card-text">Para aulas, navegação e documentos. Priorize o SSD e deixe espaço para ampliar a memória.</p>
+              <ul class="mb-0">
+                <li>Processador com vídeo integrado.</li>
+                <li>8 a 16 GB de RAM.</li>
+                <li>SSD de 500 GB.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <article id="intermediaria" class="card h-100">
+            <img class="card-img-top" src="imagens/hardware.webp" width="1500" height="720" loading="lazy" alt="Placa-mãe com soquete, conexões e slots de expansão">
+            <div class="card-body">
+              <h3 class="card-title">Intermediária</h3>
+              <p class="card-text">Para multitarefa, programação e edição leve. Considere uma GPU dedicada se o programa se beneficiar dela.</p>
+              <ul class="mb-0">
+                <li>Processador de seis núcleos como ponto de partida.</li>
+                <li>16 a 32 GB de RAM.</li>
+                <li>SSD de 1 TB.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <article id="gamer" class="card h-100">
+            <img class="card-img-top" src="imagens/gamer.webp" width="720" height="432" loading="lazy" alt="Computador para jogos com ventoinhas iluminadas">
+            <div class="card-body">
+              <h3 class="card-title">Gamer</h3>
+              <p class="card-text">Para jogos, combine CPU e GPU pensando na resolução do monitor e na taxa de quadros desejada.</p>
+              <ul class="mb-0">
+                <li>GPU dedicada com <button class="termo" type="button" data-bs-toggle="tooltip" data-bs-title="Memória de vídeo. Armazena texturas, quadros e outros dados usados pela GPU.">VRAM</button> adequada aos jogos escolhidos.</li>
+                <li>16 a 32 GB de RAM.</li>
+                <li>SSD de 1 TB ou mais, conforme a biblioteca.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="painel">
+      <h2>Primeira inicialização</h2>
+      <ol>
+        <li>Siga o manual da placa-mãe para instalar processador, cooler, memória e armazenamento.</li>
+        <li>Confira os cabos de energia e do painel frontal. Quando houver GPU dedicada, ligue o monitor nela.</li>
+        <li>Na primeira inicialização, confirme na BIOS/UEFI se a memória e o SSD foram reconhecidos.</li>
+      </ol>
+      <a class="btn btn-sm btn-contorno" href="diagnostico.html#nao-liga">Ver o que conferir se o computador não ligar</a>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <p class="mb-0">TechZone — Projeto acadêmico de desenvolvimento web.</p>
+      <a href="#topo">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

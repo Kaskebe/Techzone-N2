@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aprenda a limpar o computador, cuidar do resfriamento e acompanhar temperaturas.">
+  <title>Manutenção | TechZone</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='48'%3E%26%23x26A1%3B%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body id="topo">
+  <a class="visually-hidden-focusable pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo sticky-top">
+    <!-- O Bootstrap controla a abertura do menu móvel e do dropdown Explorar. -->
+    <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
+      <div class="container">
+        <a class="navbar-brand marca" href="index.html"><span aria-hidden="true">⚡</span> TechZone</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false" aria-label="Abrir ou fechar menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="componentes.html">Componentes</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Explorar</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="index.html#dicas">Dicas</a></li>
+                <li><a class="dropdown-item" href="componentes.html#tabela">Comparativo</a></li>
+                <li><a class="dropdown-item" href="contato.html#formulario">Formulário</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+          </ul>
+          <div class="btn-group atalhos-nav ms-lg-3" role="group" aria-label="Guias do TechZone">
+            <a class="btn btn-sm btn-contorno active" aria-current="page" href="manutencao.html">Manutenção</a>
+            <a class="btn btn-sm btn-contorno" href="montagem.html">Montagem</a>
+            <a class="btn btn-sm btn-contorno" href="diagnostico.html">Diagnóstico</a>
+          </div>
+          <button id="temaBotao" class="btn btn-sm btn-tema ms-lg-auto" type="button" aria-pressed="false">Tema claro</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="container" tabindex="-1">
+    <section class="cabecalho-pagina">
+      <h1>Manutenção preventiva</h1>
+      <p class="lead">Aprenda a limpar o computador, cuidar do resfriamento e acompanhar as temperaturas.</p>
+      <button class="btn btn-destaque" type="button" data-bs-toggle="modal" data-bs-target="#modalManutencao">Abrir checklist de manutenção</button>
+    </section>
+
+    <section aria-labelledby="cuidados">
+      <h2 id="cuidados">Cuidados com o hardware</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="card h-100">
+            <img class="card-img-top" src="imagens/limpeza.webp" width="1500" height="720" loading="lazy" alt="Limpeza de um gabinete aberto com ar comprimido">
+            <div class="card-body">
+              <h3 class="card-title">Limpeza</h3>
+              <p class="card-text">Desligue o computador, retire o cabo da tomada e leve o gabinete para um local seco e ventilado.</p>
+              <p class="mb-0">Limpe os filtros e use jatos curtos de ar para remover a poeira. Segure as hélices das ventoinhas para que não girem durante a limpeza.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="card h-100">
+            <img class="card-img-top" src="imagens/cpu.webp" width="720" height="432" loading="lazy" alt="Processador instalado na placa-mãe, sem o cooler">
+            <div class="card-body">
+              <h3 class="card-title">Pasta térmica</h3>
+              <p class="card-text">A pasta preenche pequenas irregularidades entre a <button class="termo" type="button" data-bs-toggle="tooltip" data-bs-title="Unidade central de processamento. Executa as instruções do computador.">CPU</button> e a base do cooler para melhorar a transferência de calor.</p>
+              <p class="mb-0">Ao remover o cooler, limpe a pasta antiga com pano sem fiapos e álcool isopropílico adequado. Aplique a pasta nova conforme as orientações do fabricante e recoloque o cooler.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <article class="card h-100">
+            <img class="card-img-top" src="imagens/resfriamento.webp" width="720" height="432" loading="lazy" alt="Dissipador de calor dentro de um gabinete">
+            <div class="card-body">
+              <h3 class="card-title">Temperaturas</h3>
+              <p class="card-text">Compare as leituras em repouso e durante o seu uso habitual. Consulte o limite térmico do modelo da CPU ou da <button class="termo" type="button" data-bs-toggle="tooltip" data-bs-title="Unidade de processamento gráfico. Também está presente nas placas de vídeo dedicadas.">GPU</button>.</p>
+              <a class="btn btn-sm btn-contorno" href="diagnostico.html#superaquecimento">Investigar superaquecimento</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="painel">
+      <h2>Antes de abrir o gabinete</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md">
+          <p class="mb-0"><strong>Prepare a bancada.</strong> Evite carpetes e segure as peças pelas bordas. Consulte o manual do gabinete e organize os cabos para não bloquear a ventilação.</p>
+        </div>
+        <div class="col-12 col-md">
+          <p class="mb-0"><strong>Cuide da alimentação.</strong> Trabalhe com o equipamento desconectado. Deixe a limpeza interna da fonte de alimentação a cargo de assistência técnica.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- O Bootstrap permite fechar pelo botão, pelo fundo ou pela tecla Esc. -->
+    <div class="modal fade" id="modalManutencao" tabindex="-1" aria-labelledby="tituloModalManutencao" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="tituloModalManutencao">Checklist de manutenção</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div class="modal-body">
+            <ol class="mb-0">
+              <li>Faça uma cópia dos arquivos importantes antes de mexer no equipamento.</li>
+              <li>Desligue o computador, desconecte os cabos e espere esfriar.</li>
+              <li>Limpe entradas de ar e filtros; verifique se os cabos estão firmes.</li>
+              <li>Confira o conector da ventoinha do processador antes de fechar o gabinete.</li>
+              <li>Ligue o computador e compare as temperaturas com as leituras anteriores.</li>
+            </ol>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-destaque" data-bs-dismiss="modal">Fechar checklist</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <p class="mb-0">TechZone — Projeto acadêmico de desenvolvimento web.</p>
+      <a href="#topo">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Investigue cinco sintomas comuns e interprete indicadores de desempenho demonstrativos.">
+  <title>Diagnóstico | TechZone</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='48'%3E%26%23x26A1%3B%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/bootstrap.bundle.min.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body id="topo">
+  <a class="visually-hidden-focusable pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo sticky-top">
+    <!-- O Bootstrap controla a abertura do menu móvel e do dropdown Explorar. -->
+    <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
+      <div class="container">
+        <a class="navbar-brand marca" href="index.html"><span aria-hidden="true">⚡</span> TechZone</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-controls="menu" aria-expanded="false" aria-label="Abrir ou fechar menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav gap-lg-1">
+            <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="componentes.html">Componentes</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Explorar</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="index.html#dicas">Dicas</a></li>
+                <li><a class="dropdown-item" href="componentes.html#tabela">Comparativo</a></li>
+                <li><a class="dropdown-item" href="contato.html#formulario">Formulário</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+          </ul>
+          <div class="btn-group atalhos-nav ms-lg-3" role="group" aria-label="Guias do TechZone">
+            <a class="btn btn-sm btn-contorno" href="manutencao.html">Manutenção</a>
+            <a class="btn btn-sm btn-contorno" href="montagem.html">Montagem</a>
+            <a class="btn btn-sm btn-contorno active" aria-current="page" href="diagnostico.html">Diagnóstico</a>
+          </div>
+          <button id="temaBotao" class="btn btn-sm btn-tema ms-lg-auto" type="button" aria-pressed="false">Tema claro</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo" class="container" tabindex="-1">
+    <section class="cabecalho-pagina">
+      <h1>Diagnóstico de problemas</h1>
+      <p class="lead">Parta do sintoma e teste uma hipótese por vez. Anote o que foi testado e se o comportamento mudou.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <div class="dropdown">
+          <button id="menuSintomas" class="btn btn-contorno dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Ir para um sintoma</button>
+          <ul class="dropdown-menu" aria-labelledby="menuSintomas">
+            <li><a class="dropdown-item" href="#nao-liga">Computador não liga</a></li>
+            <li><a class="dropdown-item" href="#superaquecimento">Superaquecimento</a></li>
+            <li><a class="dropdown-item" href="#lentidao">Lentidão</a></li>
+            <li><a class="dropdown-item" href="#sem-video">Falta de vídeo</a></li>
+            <li><a class="dropdown-item" href="#armazenamento">Armazenamento</a></li>
+          </ul>
+        </div>
+        <button class="btn btn-destaque" type="button" data-bs-toggle="modal" data-bs-target="#modalDiagnostico">Abrir checklist de diagnóstico</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="tituloSintomas">
+      <h2 id="tituloSintomas">Sintomas e primeiras verificações</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <article id="nao-liga" class="card h-100">
+            <div class="card-body">
+              <h3 class="card-title">Computador não liga</h3>
+              <p class="card-text mb-0">Confira a tomada, o cabo de energia e a chave da fonte. Se o computador foi montado há pouco, desligue-o da tomada e consulte o manual para verificar a ligação do botão frontal e os conectores de alimentação.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6">
+          <article id="superaquecimento" class="card h-100">
+            <div class="card-body">
+              <h3 class="card-title">Superaquecimento</h3>
+              <p class="card-text">Interrompa tarefas pesadas se o computador desligar sozinho ou perder desempenho progressivamente. Confira filtros, ventoinhas e o encaixe do cooler com o equipamento desligado.</p>
+              <a href="manutencao.html#cuidados">Rever cuidados com o resfriamento</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6">
+          <article id="lentidao" class="card h-100">
+            <div class="card-body">
+              <h3 class="card-title">Lentidão</h3>
+              <p class="card-text mb-0">Abra o monitor de desempenho e veja se algum processo mantém o uso de CPU, RAM ou disco elevado. Observe se a lentidão coincide com atualizações, pouco espaço livre ou muitos programas abertos.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6">
+          <article id="sem-video" class="card h-100">
+            <div class="card-body">
+              <h3 class="card-title">Falta de vídeo</h3>
+              <p class="card-text mb-0">Veja se o monitor está ligado, selecione a entrada correta e teste outro cabo. Se houver placa de vídeo dedicada, conecte o monitor à saída dela. Luzes de diagnóstico da placa-mãe podem indicar onde procurar.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-12 col-md-6">
+          <article id="armazenamento" class="card h-100">
+            <div class="card-body">
+              <h3 class="card-title">Armazenamento</h3>
+              <p class="card-text mb-0">Verifique se a unidade aparece na BIOS/UEFI e no sistema, quanto espaço está livre e se há alertas de saúde do disco. Se houver falhas de leitura, priorize o backup dos arquivos acessíveis.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="indicadores" class="painel">
+      <h2>Indicadores demonstrativos</h2>
+      <p>Os valores são fictícios e fixos. Esta página não mede nem consulta o seu computador.</p>
+      <!-- Cada porcentagem acompanha a largura da barra e o valor acessível. -->
+      <div class="row g-4">
+        <div class="col-12 col-md-6">
+          <h3 class="indicador-titulo" id="indicadorCpu"><button class="termo" type="button" data-bs-toggle="tooltip" data-bs-title="Unidade central de processamento. Executa as instruções dos programas.">CPU</button> em uso</h3>
+          <div class="progress" role="progressbar" aria-labelledby="indicadorCpu" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: 42%">42%</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <h3 class="indicador-titulo" id="indicadorRam"><button class="termo" type="button" data-bs-toggle="tooltip" data-bs-title="Memória temporária usada pelos programas em execução.">RAM</button> em uso <small>(10 de 16 GB)</small></h3>
+          <div class="progress" role="progressbar" aria-labelledby="indicadorRam" aria-valuenow="63" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: 63%">63%</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <h3 class="indicador-titulo" id="indicadorSsd"><button class="termo" type="button" data-bs-toggle="tooltip" data-bs-title="Unidade de estado sólido usada para armazenar arquivos e programas.">SSD</button> ocupado <small>(360 de 500 GB)</small></h3>
+          <div class="progress" role="progressbar" aria-labelledby="indicadorSsd" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: 72%">72%</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6">
+          <h3 class="indicador-titulo" id="indicadorGpu"><button class="termo" type="button" data-bs-toggle="tooltip" data-bs-title="Unidade de processamento gráfico. Acelera gráficos e outras tarefas paralelas.">GPU</button> em uso</h3>
+          <div class="progress" role="progressbar" aria-labelledby="indicadorGpu" aria-valuenow="28" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: 28%">28%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal fade" id="modalDiagnostico" tabindex="-1" aria-labelledby="tituloModalDiagnostico" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="tituloModalDiagnostico">Checklist de diagnóstico</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div class="modal-body">
+            <ol class="mb-0">
+              <li>Registre o sintoma e quando ele começou. Anote mudanças de hardware ou software.</li>
+              <li>Comece pelas verificações externas, como cabos, monitor e tomada.</li>
+              <li>Teste um item por vez e anote os resultados. Desconecte a energia antes de tocar em peças internas.</li>
+              <li>Se houver fumaça, faíscas ou cheiro de queimado, desligue o equipamento se for seguro e procure assistência técnica.</li>
+            </ol>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-destaque" data-bs-dismiss="modal">Fechar checklist</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <p class="mb-0">TechZone — Projeto acadêmico de desenvolvimento web.</p>
+      <a href="#topo">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
